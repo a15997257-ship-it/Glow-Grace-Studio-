@@ -1,0 +1,8 @@
+{
+  "name": "Glow & Grace Studio",
+  "description": "Beauty for Every You — Luxury online shopping for women's clothing, handbags, footwear, jewelry, watches, skincare, personal care, and home lifestyle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
