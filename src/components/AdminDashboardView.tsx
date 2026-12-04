@@ -92,6 +92,7 @@ export function AdminDashboardView() {
   // Store Settings Form State
   const [settingsDraft, setSettingsDraft] = useState<StoreSettings>(settings);
   const [settingsSaving, setSettingsSaving] = useState(false);
+  const [adminLoginError, setAdminLoginError] = useState('');
 
   const filteredProducts = useMemo(() => {
     const q = productSearch.trim().toLowerCase();
@@ -117,9 +118,23 @@ export function AdminDashboardView() {
               ? `Signed in as ${user.email}. Only the authorized store owner account can add products, update prices, and manage customer orders.`
               : 'Sign in with your authorized store administrator Google account to manage products, upload images, adjust stock, and process orders from any phone or desktop.'}
           </p>
+          {adminLoginError && (
+            <div className="p-3 bg-[#FDF3F4] border border-[#9B0F1A]/30 text-xs text-[#9B0F1A] text-left">
+              {adminLoginError}
+            </div>
+          )}
           <button
             type="button"
-            onClick={() => void signInWithGoogle()}
+            onClick={async () => {
+              setAdminLoginError('');
+              try {
+                await signInWithGoogle();
+              } catch (err) {
+                setAdminLoginError(
+                  err instanceof Error ? err.message : 'Unable to sign in. Please try again.'
+                );
+              }
+            }}
             className="w-full py-3 bg-[#9B0F1A] text-white text-sm font-semibold hover:bg-[#820B15] cursor-pointer"
           >
             {user ? 'Switch to Admin Google Account' : 'Sign In as Store Admin'}

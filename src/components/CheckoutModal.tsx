@@ -232,7 +232,16 @@ export function CheckoutModal({ open, onClose, onTrackOrder }: CheckoutModalProp
                   </div>
                   <button
                     type="button"
-                    onClick={() => void signInWithGoogle()}
+                    onClick={async () => {
+                      setError('');
+                      try {
+                        await signInWithGoogle();
+                      } catch (err) {
+                        setError(
+                          err instanceof Error ? err.message : 'Unable to sign in. Please try again.'
+                        );
+                      }
+                    }}
                     className="px-4 py-2 bg-[#9B0F1A] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Sign In with Google

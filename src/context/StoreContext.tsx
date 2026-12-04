@@ -454,9 +454,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const wishlist = userProfile ? userProfile.wishlist : guestWishlist;
 
   const signInWithGoogle = useCallback(async () => {
-    const result = await signInWithPopup(auth, googleProvider);
-    showToast(`Welcome, ${result.user.displayName || 'Guest'}`);
-    return result.user;
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      showToast(`Welcome, ${result.user.displayName || 'Guest'}`);
+      return result.user;
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if (code === 'auth/unauthorized-domain') {
+        throw new Error(
+          `Domain "${window.location.hostname}" is not authorized in Firebase Console yet. Add it under Authentication → Settings → Authorized domains.`
+        );
+      }
+      if (code === 'auth/popup-blocked') {
+        throw new Error('Sign-in popup was blocked by your browser. Please allow popups and try again.');
+      }
+      throw err;
+    }
   }, [showToast]);
 
   const logout = useCallback(async () => {
